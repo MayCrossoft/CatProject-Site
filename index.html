@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир удивительных котиков 🐾</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Мир удивительных котиков 🐾</h1>
+        <p>Познакомьтесь с самыми очаровательными представителями семейства кошачьих</p>
+
+        <!-- Элементы управления -->
+        <div class="controls">
+            <select id="breedFilter" class="filter">
+                <option value="">Все породы</option>
+            </select>
+            <input type="text" id="searchInput" placeholder="Поиск по названию..." class="search">
+            <button id="themeToggle" class="theme-btn">Тёмная тема</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="cat-grid" id="catGrid">
+            <!-- Карточки котиков будут генерироваться JavaScript -->
+        </div>
+        <button id="loadMore" class="load-more">Загрузить ещё</button>
+    </main>
+
+    <!-- Модальное окно -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img id="modalImage" src="" alt="">
+            <h2 id="modalName"></h2>
+            <p id="modalDescription"></p>
+            <p id="modalFact"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Мир котиков. Все права защищены.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Тёмная тема */
+body.dark-theme {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #e0e0e0;
+}
+
+header {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+body.dark-theme header {
+    background: rgba(30, 30, 60, 0.9);
+}
+
+header h1 {
+    font-size: 3.5rem;
+    color: #4a6fa5;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-theme header h1 {
+    color: #87ceeb;
+}
+
+header p {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+.controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.filter, .search, .theme-btn {
+    padding: 0.7rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.filter, .search {
+    background: white;
+    border: 2px solid #ddd;
+}
+
+body.dark-theme .filter, body.dark-theme .search {
+    background: #2d2d44;
+    border: 2px solid #444;
+    color: white;
+}
+
+.theme-btn {
+    background: #4a6fa5;
+    color: white;
+    cursor: pointer;
+}
+
+body.dark-theme .theme-btn {
+    background: #87ceeb;
+    color: #1a1a2e;
+}
+
+.cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 1rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cat-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s forwards;
+}
+
+body.dark-theme .cat-card {
+    background: #2d2d44;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.cat-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.cat-card:hover .cat-image {
+    transform: scale(1.05);
+}
+
+.cat-info {
+    padding: 1.5rem;
+}
+
+.cat-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #4a6fa5;
+    margin-bottom: 0.5rem;
+}
+
+body.dark-theme .cat-name {
+    color: #87ceeb;
+}
+
+.cat-fact {
+    color: #555;
+    font-style: italic;
+}
+
+body.dark-theme .cat-fact {
+    color: #ccc;
+}
+
+.load-more {
+    display: block;
+    margin: 2rem auto;
+    padding: 1rem 2rem;
+    background: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+body.dark-theme .load-more {
+    background: #87ceeb;
+    color: #1a1a2e;
+}
+
+.load-more:hover {
+    background: #3a5a85;
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: 16px;
+    width: 80%;
+    max-width: 600px;
+    position: relative;
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+body.dark-theme .modal-content {
+    background: #2d2d44;
+    color: white;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 2.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+}
+
+body.dark-theme .close {
+    color: #ccc;
+}
+
+body.dark-theme .close:hover {
+    color: white;
+}
+
+.modal-content img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.modal-content h2 {
+    color: #4a6fa5;
+    margin-bottom: 0.5rem;
+}
+
+body.dark-theme .modal-content h2 {
+    color: #87ceeb;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: #4a6fa5;
+    color: white;
+    margin-top: 3rem;
+}
+
+body.dark-theme footer {
+    background: #16213e;
+}
